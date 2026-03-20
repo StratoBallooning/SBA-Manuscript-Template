@@ -1,7 +1,7 @@
 % AHAC Conference Paper Style File
 
 %\NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{ahac_conf}[2022/07/15 v1.1 AHAC Conference style]
+\ProvidesPackage{ahac_conf}[2024/04/24 v1.2 AHAC Conference style]
 
 % Set whether the abstract is set into the first column
 %\setboolean{shortarticle}{false} 
@@ -86,7 +86,7 @@
 
 %% Tweaks to footer
 \fancypagestyle{firststyle}{
-   \fancyfoot[R]{\footerfont SBA\hspace{7pt}|\hspace{7pt}\textbf{\today}\hspace{7pt}|\hspace{7pt}AHAC 2022\hspace{7pt}|\hspace{7pt}no. 01\hspace{7pt}|\hspace{7pt}\textbf{\thepage\space of\space\pageref{LastPage}}}
+   \fancyfoot[R]{\footerfont SBA\hspace{7pt}|\hspace{7pt}\textbf{\today}\hspace{7pt}|\hspace{7pt}AHAC 2024\hspace{7pt}|\hspace{7pt}no. 01\hspace{7pt}|\hspace{7pt}\textbf{\thepage\space of\space\pageref{LastPage}}}
    \fancyfoot[L]{\footerfont\@doi}
 }
 %\fancyfoot[LE]{\footerfont\textbf{\thepage\space of\space\pageref{LastPage}}\hspace{7pt}|\hspace{7pt}@doi}
@@ -128,13 +128,13 @@
 %% Break at end of article (before references)
 % The blank line before the strip command ensures there is nothing placed
 % directly before the break (which can cause formatting issues).
-\newcommand{\pnasbreak}{
+%\newcommand{\pnasbreak}{
 
-\begin{strip}
-\vskip-5pt
-\hrule
-\vskip-6pt
-\end{strip}
-}
+%\begin{strip}
+%\vskip-5pt
+%\hrule
+%\vskip-6pt
+%\end{strip}
+%}
 
 \endinput

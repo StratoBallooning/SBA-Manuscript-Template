@@ -20,8 +20,9 @@
 % For compiling with plain latex, please use latex+dvipdfm 
 % to produce the PDF, not dvis -> ps -> pdf nor dvipdf
 % 
-%\NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{sba}[24/07/2022, v1.1]
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{sba}[2019/04/29, v1.45]
 \AtEndOfClass{\RequirePackage{microtype}}
 % Option for line numbers
 \newif\if@pnaslineno
@@ -35,6 +36,7 @@
 \RequirePackage[english]{babel}
 \RequirePackage{amsmath,amsfonts,amssymb}
 \RequirePackage{lmodern}
+\RequirePackage[scaled]{helvet}
 \RequirePackage[T1]{fontenc}
 \RequirePackage{lettrine} % For dropped capitals
 
@@ -51,34 +53,30 @@
 \RequirePackage{tikz}
 \RequirePackage[framemethod=tikz]{mdframed}
 
-%% For single column equations and balancing the columns on final page
-%\RequirePackage{widetext}
-
 %% Hyperlinking
 \RequirePackage[colorlinks=true, allcolors=blue]{hyperref}
 
 %% Set up main title page fonts 
-\renewcommand{\familydefault}{\rmdefault}
-\newcommand{\headerfont}{\normalfont\rmfamily\fontsize{7}{9} \selectfont}
-\newcommand{\footerfont}{\normalfont\rmfamily\fontsize{7}{9} \selectfont}
+\newcommand{\headerfont}{\normalfont\sffamily\fontsize{7}{9} \selectfont}
+\newcommand{\footerfont}{\normalfont\sffamily\fontsize{7}{9} \selectfont}
 \newcommand{\titlefont}{\fontfamily{lmss}\bfseries\fontsize{22pt}{24pt}\selectfont}
 \newcommand{\dropcapfont}{\fontfamily{lmss}\bfseries\fontsize{26pt}{28pt}\selectfont}
-\newcommand{\datesfont}{\normalfont\rmfamily\fontsize{8}{8}\selectfont}
-\newcommand{\absfont}{\normalfont\rmfamily\bfseries\fontsize{12}{12}\selectfont}
+\newcommand{\datesfont}{\normalfont\sffamily\fontsize{7}{8}\selectfont}
+\newcommand{\absfont}{\normalfont\sffamily\bfseries\fontsize{12}{11}\selectfont}
 \newcommand{\keywordsfont}{\normalfont\rmfamily\fontsize{7}{10}\selectfont}
 \newcommand{\copyrightfont}{\normalfont\rmfamily\fontsize{6}{8}\selectfont}
 
 %% Set URL link color & font
-\renewcommand\UrlFont{\color{black}\rmfamily}
+\renewcommand\UrlFont{\color{black}\sffamily}
 
 %% Author and affiliation
 \RequirePackage{authblk}
 \setlength{\affilsep}{8.5pt} % 16.5pts between base of author line and base of affil line
-\renewcommand\Authfont{\color{color0}\normalfont\rmfamily\bfseries\fontsize{12}{11}\selectfont}
-\renewcommand\Affilfont{\color{color0}\normalfont\rmfamily\fontsize{7}{8}\selectfont}
-\makeatletter
+\renewcommand\Authfont{\color{color0}\normalfont\sffamily\bfseries\fontsize{9}{11}\selectfont}
+\renewcommand\Affilfont{\color{color0}\normalfont\sffamily\fontsize{7}{8}\selectfont}
+
 \renewcommand\AB@affilsepx{; \protect\Affilfont}
-\makeatother
+
 \renewcommand\Authands{, and }
 
 %% Choose template type
@@ -95,7 +93,7 @@
 
 %% Watermark 
 \newboolean{displaywatermark}
-\setboolean{displaywatermark}{false} % Set to false to remove the watermark
+\setboolean{displaywatermark}{true} % Set to false to remove the watermark
 \AtBeginDocument{%
   \ifthenelse{\boolean{displaywatermark}}{%
   \RequirePackage{draftwatermark}
@@ -107,10 +105,10 @@
 }
 
 %% Copyright statement (not used)
-%\newboolean{displaycopyright}
-%\setboolean{displaycopyright}{false} % Confirmed as not required
-%\RequirePackage{textcomp} % For copyright symbol styling
-%\newcommand{\copyrightstatement}{\, \textcopyright\, 2022 by the Stratospheric Ballooning Association}
+\newboolean{displaycopyright}
+\setboolean{displaycopyright}{false} % Confirmed as not required
+\RequirePackage{textcomp} % For copyright symbol styling
+\newcommand{\copyrightstatement}{\, \textcopyright\, 2015 by The National Academy of Sciences of the USA}
 
 %% Graphics, tables and other formatting
 \RequirePackage{graphicx,xcolor}
@@ -120,17 +118,18 @@
 \RequirePackage[noend]{algpseudocode}
 \RequirePackage{changepage}
 \RequirePackage[twoside,%
-			letterpaper,includeheadfoot,%
-			layoutsize={8.5in,11in},%
+				letterpaper,includeheadfoot,%
+				layoutsize={8.125in,10.875in},%
                 layouthoffset=0.1875in,%
                 layoutvoffset=0.0625in,%
-                left=1in,%
-                right=1in,%
-                top=1in,% 10pt provided by headsep
-                bottom=1in,%
+                left=38.5pt,%
+                right=43pt,%
+                top=43pt,% 10pt provided by headsep
+                bottom=32pt,%
                 headheight=0pt,% No Header
                 headsep=10pt,%
-                footskip=25pt]{geometry}
+                footskip=25pt,
+                marginparwidth=38pt]{geometry}
 \RequirePackage[labelfont={bf,sf},%
                 labelsep=period,%
                 figurename=Fig.]{caption}
@@ -145,25 +144,40 @@
 % For sig statement box
 \definecolor{pnasbluetext}{RGB}{0,101,165} %
 \definecolor{pnasblueback}{RGB}{205,217,235} %
+%\definecolor{pnasbluetext}{RGB}{0,115,209} % Not used
+%\definecolor{pnasblueback}{RGB}{210,230,247} % Not used
 
 %% Bibliography
-
+%% v1.41 (15/11/2016)
+%% Use pnas-new.bst if available
+%% If not, try to use pnas2011.bst instead
+%% If both aren't available, fall back to
+%% unsrtnat
 \RequirePackage[numbers,sort&compress,merge,round]{natbib}
 \setlength{\bibsep}{0.0pt}
-
-\bibliographystyle{unsrtnat}
-
+\IfFileExists{pnas-new.bst}{
+  \bibliographystyle{pnas-new}
+}{
+  \IfFileExists{pnas2011.bst}{
+    \bibliographystyle{pnas2011}
+    \PackageWarning{pnas-new}{pnas-new.bst not found; using pnas2011.bst instead}
+  }{
+    \bibliographystyle{unsrtnat}
+    \PackageWarning{pnas-new}{pnas-new.bst and pnas2011.bst not found; falling back to unsrtnat instead}
+  }
+}
 \renewcommand{\bibsection}{} % Remove header
-\renewcommand\bibfont{\normalfont\rmfamily\fontsize{8}{10}\selectfont}
-
-\makeatletter 
+\renewcommand\bibfont{\normalfont\sffamily\fontsize{6}{8}\selectfont} % set font to be sans serif
+%% April 29, 2019: abbreviate journal names
+\RequirePackage{jabbrv}
+ 
 \renewcommand\@biblabel[1]{ #1.} % Remove brackets from label
 \def\tagform@#1{\maketag@@@{\bfseries(\ignorespaces#1\unskip\@@italiccorr)}}
 \renewcommand{\eqref}[1]{\textup{{\normalfont Eq.~(\ref{#1}}\normalfont)}}
-\makeatother
+
 
 %% Figure caption style
-\DeclareCaptionFormat{pnasformat}{\normalfont\rmfamily\fontsize{7}{9}\selectfont#1#2#3}
+\DeclareCaptionFormat{pnasformat}{\normalfont\sffamily\fontsize{7}{9}\selectfont#1#2#3}
 \captionsetup*{format=pnasformat}
 
 %% Table style
@@ -176,42 +190,25 @@
 \setlength{\belowrulesep}{1.5pt}
 \setlength{\belowbottomsep}{10pt}
 \AtBeginEnvironment{tabular}{
-\rmfamily\fontsize{7.5}{10}\selectfont
+\sffamily\fontsize{7.5}{10}\selectfont
 }
 \newcommand{\addtabletext}[1]{{\setlength{\leftskip}{9pt}\fontsize{7}{9}\selectfont#1}}
 
 %% Equation numbering - use square brackets
-\makeatletter
+
 \renewcommand\tagform@[1]{\maketag@@@ {[\ignorespaces #1\unskip \@@italiccorr ]}}
-\makeatother
+
 
 %% Headers and footers
 \RequirePackage{fancyhdr}  % custom headers/footers
 \RequirePackage{lastpage}  % Number of pages in the document
 \pagestyle{fancy}          % Enables the custom headers/footers
 
-%% For the line numbers overlay
-\def\leftlinenos{%
-  \pgfmathtruncatemacro{\leftstartlineno}{2*(\thepage - 1)*62 + 1}%
-  \pgfmathtruncatemacro{\leftendlineno}{(2*(\thepage - 1) + 1)*62}%
-  \foreach \x in {\leftstartlineno,...,\leftendlineno}{\noindent\x\\}%
-}
-\def\rightlinenos{%
-  \pgfmathtruncatemacro{\rightstartlineno}{(2*(\thepage - 1) + 1)*62 + 1}%
-  \pgfmathtruncatemacro{\rightendlineno}{(2*\thepage)*62}%
-  \foreach \x in {\rightstartlineno,...,\rightendlineno}{\noindent\x\\}%
+\fancypagestyle{firststyle}{
+   \fancyfoot[R]{\footerfont PNAS\hspace{7pt}|\hspace{7pt}\textbf{\today}\hspace{7pt}|\hspace{7pt}vol. XXX\hspace{7pt}|\hspace{7pt}no. XX\hspace{7pt}|\hspace{7pt}\textbf{\thepage\textendash\pageref{LastPage}}}
+   \fancyfoot[L]{\footerfont\@ifundefined{@doi}{}{\@doi}}
 }
 
-\makeatletter
-\fancypagestyle{firststyle}{
-   \fancyfoot[R]{\footerfont SBA\hspace{7pt}|\hspace{7pt}\textbf{\today}\hspace{7pt}\hspace{7pt}|\hspace{7pt}\textbf{\thepage\textendash\pageref{LastPage}}}
-   \fancyfoot[L]{\footerfont\@ifundefined{@doi}{}{\@doi}}
-}
-%\fancypagestyle{firststyle}{
-%   \fancyfoot[R]{\footerfont SBA\hspace{7pt}|\hspace{7pt}\textbf{\today}\hspace{7pt}|\hspace{7pt}vol. XXX\hspace{7pt}|\hspace{7pt}no. XX\hspace{7pt}|\hspace{7pt}\textbf{\thepage\textendash\pageref{LastPage}}}
-   \fancyfoot[L]{\footerfont\@ifundefined{@doi}{}{\@doi}}
-%}
-\makeatother
 
 % Headers
 \fancyhead[LE,RO]{}
@@ -220,27 +217,10 @@
 \lfoot{}%
 \cfoot{}%
 \rfoot{}%
-\makeatletter
-\fancyfoot[LE]{\footerfont\textbf{\thepage}\hspace{7pt}|\hspace{7pt}\@ifundefined{@doi}{}{\@doi}}
-\fancyfoot[RO]{\footerfont SBA\hspace{7pt}|\hspace{7pt}\textbf{AHAC 2022}\hspace{7pt}|\hspace{7pt}\textbf{\thepage}}
-\fancyfoot[RE,LO]{\footerfont\@ifundefined{@leadauthor}{}{\@leadauthor}\ifnum \value{authors} > 1\hspace{5pt}\textit{et al.}\fi}
 
-% Use footer routine for line numbers
-\AtBeginDocument{
-  \if@pnaslineno
-    \ifthenelse{\boolean{singlecolumn}}{
-      % use lineno package if singlecolumn
-      \RequirePackage{lineno}
-      \linenumbers
-    }{% use tikz if twocolumn
-    \fancyfoot[C]{\begin{tikzpicture}[remember picture,overlay]
-    \node at([xshift=1.5em,yshift=\dimexpr -0.0625in-53pt] current page.north west)[anchor=north west,text width=3em,font=\rmfamily,align=right] {\leftlinenos};%
-    \node at([xshift=-1.5em,yshift=\dimexpr -0.0625in-53pt] current page.north east)[anchor=north east,text width=3em,font=\rmfamily,align=left] {\rightlinenos};%
-    \end{tikzpicture}}
-    }
-  \fi
-}
-\makeatother
+\fancyfoot[LE]{\footerfont\textbf{\thepage}\hspace{7pt}|\hspace{7pt}\@ifundefined{@doi}{}{\@doi}}
+\fancyfoot[RO]{\footerfont PNAS\hspace{7pt}|\hspace{7pt}\textbf{\today}\hspace{7pt}|\hspace{7pt}vol. XXX\hspace{7pt}|\hspace{7pt}no. XX\hspace{7pt}|\hspace{7pt}\textbf{\thepage}}
+\fancyfoot[RE,LO]{\footerfont\@ifundefined{@leadauthor}{}{\@leadauthor}\ifnum \value{authors} > 1\hspace{5pt}\textit{et al.}\fi}
 
 \renewcommand{\headrulewidth}{0pt}% % No header rule
 \renewcommand{\footrulewidth}{0pt}% % No footer rule
@@ -251,31 +231,31 @@
 \renewcommand{\thesubsection}{\Alph{subsection}}
 
 \titleformat{\section}
-  {\large\rmfamily\bfseries}
+  {\large\sffamily\bfseries}
   {\thesection.}
   {0.5em}
   {#1}
   []
 \titleformat{name=\section,numberless}
-  {\large\rmfamily\bfseries}
+  {\large\sffamily\bfseries}
   {}
   {0em}
   {#1}
   []  
 \titleformat{\subsection}[runin]
-  {\rmfamily\bfseries}
+  {\sffamily\bfseries}
   {\thesubsection.}
   {0.5em}
   {#1. }
   []
 \titleformat{\subsubsection}[runin]
-  {\rmfamily\small\bfseries\itshape}
+  {\sffamily\small\bfseries\itshape}
   {\thesubsubsection.}
   {0.5em}
   {#1. }
   []    
 \titleformat{\paragraph}[runin]
-  {\rmfamily\small\bfseries}
+  {\sffamily\small\bfseries}
   {}
   {0em}
   {#1} 
@@ -291,7 +271,6 @@
 \newcommand{\leadauthor}[1]{\def\@leadauthor{#1}}
 \newcommand{\etal}[1]{\def\@etal{#1}}
 \newcommand{\keywords}[1]{\def\@keywords{#1}}
-%\newcommand{\abstract}[1]{\def\@abstract{#1}}
 \newcommand{\authorcontributions}[1]{\def\@authorcontributions{#1}}
 \newcommand{\authordeclaration}[1]{\def\@authordeclaration{#1}}
 \newcommand{\equalauthors}[1]{\def\@equalauthors{#1}}
@@ -318,18 +297,16 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 % Define an environment with abstract content and styling
 \newcommand{\abscontent}{
 \noindent
-{%
 \parbox{\dimexpr\linewidth}{%
     \vskip3pt%
 	\absfont \theabstract
 }%
-}%
 \vskip10pt%
 \noindent
-{\parbox{\dimexpr\linewidth}{%
+\parbox{\dimexpr\linewidth}{%
 {
  \keywordsfont \@ifundefined{@keywords}{}{\@keywords}}%
-}}%
+}
 \vskip12pt%
 }
 
@@ -346,37 +323,58 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 \renewcommand{\@maketitle}{%
 {%
 \ifthenelse{\boolean{shortarticle}}
-{\ifthenelse{\boolean{singlecolumn}}{}{
-{\raggedright\baselineskip= 24pt\titlefont \@title\par}%
-\vskip10pt% 21pts between base of title and base of author line
-{\raggedright \@author\par}
-\vskip8pt% 16pts between base of affiliations and base of dates line 
-{\raggedright \datesfont \@ifundefined{@dates}{}{\@dates}\par}
-\vskip12pt%
-}}
-{% else
-%
-\vskip10pt%
-{\raggedright\baselineskip= 24pt\titlefont \@title\par}%
-\vskip10pt% 21pts between base of title and base of author line
-{\raggedright \@author\par}
-\vskip8pt% 16pts between base of affiliations and base of dates line 
-{\raggedright \datesfont \@ifundefined{@dates}{}{\@dates}\par}
-\vskip12pt
-{%
-\abscontent
-}%
-\vskip25pt%
-}%
+  {\ifthenelse{\boolean{singlecolumn}}{}{
+    {\raggedright\baselineskip= 24pt\titlefont \@title\par}%
+    \vskip10pt% 21pts between base of title and base of author line
+    {\raggedright \@author\par}
+    \vskip8pt% 16pts between base of affiliations and base of dates line 
+    {\raggedright \datesfont \@ifundefined{@dates}{}{\@dates}\par}
+    \vskip12pt%
+    }}
+  {% else
+    %
+    \vskip10pt%
+    {\raggedright\baselineskip= 24pt\titlefont \@title\par}%
+    \vskip10pt% 21pts between base of title and base of author line
+    {\raggedright \@author\par}
+    \vskip8pt% 16pts between base of affiliations and base of dates line 
+    {\raggedright \datesfont \@ifundefined{@dates}{}{\@dates}\par}
+    \vskip12pt
+    {%
+    \abscontent
+    }%
+    \vskip25pt%
+  }%
 %%%
 \@additionalelement
 }%
 \vskip\pnas@vertadjust
-}%
+}
+
+%%%% Adding line numbers
+\if@twocolumn
+  \RequirePackage[switch,mathlines]{lineno}
+\else
+  \RequirePackage[mathlines]{lineno}
+\fi
+
+\if@pnaslineno
+  \linenumbers
+
+  \patchcmd{\abscontent}{\noindent}{\noindent\nolinenumbers}{}{}
+  \patchcmd{\abscontent}{\theabstract}{\internallinenumbers\theabstract}{}{}
+  \appto{\abscontent}{\linenumbers*}
+    
+  \if@twocolumn
+  \else
+    \preto{\@maketitle}{\nolinenumbers}
+  \fi
+\fi
+
 
 %% Footnotes set up
 \RequirePackage[flushmargin,ragged,symbol*]{footmisc}
-\renewcommand*{\footnotelayout}{\normalfont\rmfamily\fontsize{6}{8}\selectfont} % set the footnote font
+\renewcommand*{\footnotelayout}{\normalfont\sffamily\fontsize{6}{8}\selectfont} % set the footnote font
 \renewcommand{\footnoterule}{% Set the footnote hrule style
   \kern -3pt
   {\color{black50} \hrule width 72pt height 0.25pt}
@@ -389,7 +387,7 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 \providecommand*{\toclevel@acknow@section}{0}
 % Format is set for research articles by default
 \titleformat{\acknow@section}[runin]
-   {\rmfamily\normalsize\bfseries}
+   {\sffamily\normalsize\bfseries}
    {}
    {0em}
    {#1.}
@@ -403,7 +401,7 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 \newcommand{\showacknow}{% Display acknowledgments section
 \@ifundefined{@acknow}{}{
 \vskip 3.25ex plus 1ex minus .2ex
-\noindent{\rmfamily\normalsize\bfseries ACKNOWLEDGMENTS.\hspace{1.5ex plus .2ex}}
+\noindent{\sffamily\normalsize\bfseries ACKNOWLEDGMENTS.\hspace{1.5ex plus .2ex}}
 \small\@acknow}
 }
 
@@ -414,7 +412,7 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 \providecommand*{\toclevel@matmethods@section}{0}
 % Format is set for research articles by default
 \titleformat{\matmethods@section}
-   {\rmfamily\normalsize\bfseries}
+   {\sffamily\normalsize\bfseries}
    {}
    {0em}
    {#1}
@@ -432,3 +430,24 @@ THE ABSTRACT\vskip12pt}\let\go\relax\fi
 
 %% For sidecaptions
 \RequirePackage[rightcaption]{sidecap}
+
+%% Define widetext as a double-column float, with a warning
+\RequirePackage{float}
+\RequirePackage{stfloats}
+\RequirePackage{marginnote}
+\floatstyle{plain}
+\newfloat{@widetext}{hbt!}{wtt}
+\newenvironment{widetext}{%
+  \PackageWarning{pnas-new}{Use of `widetext` is not recommended. We will now place it at the top or bottom of a page.}
+  \begin{@widetext*}[bt!]
+  \marginnote{\itshape\footnotesize\color{red}Use of \texttt{widetext} is not recommended.}
+  \hrule
+}{
+  \hrule
+  \end{@widetext*}
+}
+
+%% For backward compatibility; does nothing
+\def\pnasbreak{}
+
+\endinput
